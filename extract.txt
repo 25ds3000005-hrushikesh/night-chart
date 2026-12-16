@@ -1,3 +1,5 @@
-Steps: open chart URL "<your chart URL from the exam page>" in headless Chrome; the inline script holds points[] with label and a base64 PNG of the exact digits (tooltip image).
-Decode each PNG (PIL), read the 5-digit number visually (cross-checked against the bucket heights), write report.json.
-Script: re.search points JSON from inline script -> base64.b64decode(image) -> save D01..D12.png -> read digits.
+Chart values are rendered as PNG digit images embedded in the page's inline script (points[].image, base64).
+Steps: 1) open chart URL "<your chart URL from the exam page>" and read inline script;
+2) regex-extract label + base64 PNG per point; 3) decode PNGs, upscale into a montage;
+4) read the digits (pixel font), cross-checked against bucket height (bucket*5k);
+5) write report.json with assignment and values.
