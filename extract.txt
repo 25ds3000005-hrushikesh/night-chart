@@ -1,5 +1,4 @@
-Chart values are rendered as PNG digit images embedded in the page's inline script (points[].image, base64).
-Steps: 1) open chart URL "<your chart URL from the exam page>" and read inline script;
-2) regex-extract label + base64 PNG per point; 3) decode PNGs, upscale into a montage;
-4) read the digits (pixel font), cross-checked against bucket height (bucket*5k);
-5) write report.json with assignment and values.
+Chart values are rendered as small PNG data-URIs (digits) embedded in inline script `points[].image`.
+Steps: 1) ga6 open (chart URL: "<your chart URL from the exam page>"); 2) parse the JSON `points` from inline_script_0.js;
+3) base64-decode each image to PNG; 4) read digits (pixel font, read visually/OCR); 5) write report.json with D01..D12.
+Cross-checked against point 'bucket' heights (bucket*~5k).
